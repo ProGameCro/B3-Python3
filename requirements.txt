@@ -1,0 +1,10 @@
+# Required
+pymysql
+feedparser
+requests
+python-dateutil
+
+# Optional
+# paramiko      # sftpytail plugin
+# langdetect    # language detection
+# psycopg       # PostgreSQL storage
