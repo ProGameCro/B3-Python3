@@ -323,6 +323,8 @@ class DBUpdate(object):
                         config = path
                         sleep(3)
                         break
+                if config:
+                    break
 
             if not config:
                 console_exit('ERROR: could not find any valid configuration file.\n'

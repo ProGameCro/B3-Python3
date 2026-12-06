@@ -157,6 +157,8 @@ def run(options):
                         config = path
                         sleep(3)
                         break
+                if config:
+                    break
 
             if not config:
                 printexit = True
