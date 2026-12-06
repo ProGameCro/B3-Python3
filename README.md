@@ -92,28 +92,29 @@ mysql -u b3 -p b3 < b3/sql/mysql/b3.sql
 
 ## 4. Configuration
 
-Create `b3/conf/b3.xml` (it is **not** in this repo because it holds passwords).
-Copy it from an existing install or create it with the setup wizard:
+The main config is `b3/conf/b3.xml`. It is included **without passwords** – open it and replace the placeholders:
 
-```bash
-python3 b3_run.py --setup
-```
+| Setting | Placeholder | Put here |
+|---|---|---|
+| `database` | `mysql://b3:YOUR_DB_PASSWORD@localhost/b3` | your DB user, password and DB name |
+| `rcon_password` | `YOUR_RCON_PASSWORD` | the server's RCON password |
+| `port` | `28960` | the game server port |
+| `public_ip` / `rcon_ip` | `YOUR_SERVER_IP` | the game server IP (`127.0.0.1` for `rcon_ip` if B3 runs on the same machine) |
+| `game_log` | `/path/to/server/main/games_mp.log` | full path to the server log |
 
-Important settings in `b3.xml`:
-
-```xml
-<set name="parser">cod4</set>
-<set name="database">mysql://b3:CHANGE_ME@localhost/b3</set>
-<set name="rcon_ip">YOUR_SERVER_IP</set>
-<set name="port">28960</set>
-<set name="rcon_password">YOUR_RCON_PASSWORD</set>
-<set name="game_log">/path/to/server/main/games_mp.log</set>
-```
+Parser is already set to `cod4x`.
 
 SQLite instead of MySQL:
 ```xml
 <set name="database">sqlite://b3/conf/b3.db</set>
 ```
+
+You can also generate a fresh config with the setup wizard:
+```bash
+python3 b3_run.py --setup
+```
+
+> Never push your edited `b3.xml` with real passwords back to GitHub.
 
 The game server must write a log B3 can read. In `server.cfg`:
 ```
@@ -164,5 +165,5 @@ Logs: `b3.log` in the B3 folder.
 
 ## Notes
 
-- Do **not** commit `b3/conf/b3.xml` – it contains your RCON and database passwords.
+- `b3/conf/b3.xml` in this repo only has placeholders – don't commit it back with real passwords.
 - Original project: BigBrotherBot (bigbrotherbot.net), GPL v2.

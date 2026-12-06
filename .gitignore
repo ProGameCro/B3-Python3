@@ -2,4 +2,3 @@
 __pycache__/
 *.log*
 screenlog.*
-b3/conf/b3.xml
