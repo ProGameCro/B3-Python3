@@ -163,6 +163,13 @@ Logs: `b3.log` in the B3 folder.
 
 ---
 
+## Updates
+
+On startup B3 checks `version.json` in this repo and tells you if a newer version is available.
+To disable the check set `<set name="channel">skip</set>` in the `update` section of `b3.xml`.
+
+---
+
 ## Notes
 
 - `b3/conf/b3.xml` in this repo only has placeholders – don't commit it back with real passwords.

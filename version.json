@@ -1,0 +1,9 @@
+{
+  "B3": {
+    "channels": {
+      "stable": {"latest-version": "2.0", "url": "https://github.com/ProGameCro/B3-Python3"},
+      "beta":   {"latest-version": "2.0", "url": "https://github.com/ProGameCro/B3-Python3"},
+      "dev":    {"latest-version": "2.0", "url": "https://github.com/ProGameCro/B3-Python3"}
+    }
+  }
+}

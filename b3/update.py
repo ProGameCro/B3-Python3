@@ -34,7 +34,7 @@ from functools import total_ordering
 from time import sleep
 
 ## url from where we can get the latest B3 version number
-URL_B3_LATEST_VERSION = 'http://master.bigbrotherbot.net/version.json'
+URL_B3_LATEST_VERSION = 'https://raw.githubusercontent.com/ProGameCro/B3-Python3/main/version.json'
 
 ## supported update channels
 UPDATE_CHANNEL_STABLE = 'stable'
@@ -265,7 +265,7 @@ def checkUpdate(currentVersion, channel=None, singleLine=True, showErrormsg=Fals
             try:
                 latestUrl = version_info['B3']['channels'][channel]['url']
             except KeyError:
-                latestUrl = "www.bigbrotherbot.net"
+                latestUrl = "https://github.com/ProGameCro/B3-Python3"
 
             not singleLine and sys.stdout.write('latest B3 %s version is %s\n' % (channel, latestVersion))
             _lver = B3version(latestVersion)
